@@ -1,115 +1,64 @@
-<div dir="rtl">
+<div align="center">
 
-# سامانه‌ی مدیریت تبلیغات تلگرام
+<img src="./banner.svg" alt="Telegram Ad Manager" width="100%">
 
-رباتی برای ساختن تبلیغ، انتشار آن در چند کانال و یاد دادن گویش **اچمی بستکی** به هوش مصنوعی.
+![Python 3.12+](https://img.shields.io/badge/Python%203.12%2B-1e293b?style=for-the-badge) ![Aiogram](https://img.shields.io/badge/Aiogram-1e293b?style=for-the-badge) ![Gemini API](https://img.shields.io/badge/Gemini%20API-1e293b?style=for-the-badge) ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-1e293b?style=for-the-badge) ![Alembic](https://img.shields.io/badge/Alembic-1e293b?style=for-the-badge) ![pytest](https://img.shields.io/badge/pytest-1e293b?style=for-the-badge)
 
-اگر چند کانال دارید، می‌دانید فرستادن دستی یک تبلیغ چند قسمتی در تک‌تک آن‌ها چقدر وقت می‌گیرد و چقدر راحت یکی جا می‌ماند یا دو بار فرستاده می‌شود. این ربات همین کار را به عهده می‌گیرد: تبلیغ را یک بار می‌سازید، کانال‌ها را انتخاب می‌کنید و گزارش تحویل می‌گیرید.
+</div>
 
-کنار آن یک «حافظه‌ی زبان» هم دارد. هر جمله، واژه و اصلاحی که تأیید کنید ذخیره می‌شود و دفعه‌ی بعد که Gemini متنی می‌نویسد، موارد مرتبط همراه درخواست فرستاده می‌شود.
+**English** | [Persian](./README.fa.md)
 
-## چه کارهایی می‌کند
+## Overview
 
-- ثبت خودکار کانال‌ها وقتی ربات مدیرشان می‌شود
-- تبلیغ چند پیامی با متن، عکس، ویدیو، صدا، فایل، گیف و آلبوم
-- بازنویسی متن با Gemini، در حالی که متن اصلی دست‌نخورده می‌ماند
-- انتشار فوری یا زمان‌بندی‌شده، با تاریخ شمسی یا میلادی
-- ادامه‌ی کار پس از خاموش و روشن شدن، بدون ارسال دوباره‌ی پیام‌های تأییدشده
-- نقش‌های «مالک» و «مدیر»
-- رابط کاملاً فارسی
+A Telegram bot that builds multi-message advertisements once and publishes them to many channels, now or on a schedule. It also keeps a reviewed language memory that teaches the AI the Achomi (Bastaki) dialect. The bot interface is in Persian.
 
-## شروع سریع (ویندوز)
+## Features
 
-به Python نسخه‌ی ۳٫۱۲ یا بالاتر نیاز دارید. دستورها را در ترمینال و داخل پوشه‌ی پروژه بزنید.
+- Registers channels automatically when the bot becomes an admin
+- Ads with text, photo, video, audio, files, GIFs and albums
+- AI rewriting with Gemini, keeping the original text untouched
+- Immediate or scheduled publishing with Jalali or Gregorian dates
+- Resumes after a restart without resending confirmed messages
+- Owner and admin roles, delivery reports, automated tests
 
-ساخت محیط مجازی (اگر پوشه‌ی `.venv` ندارید):
+## Quick start
 
-<div dir="ltr">
-
-```powershell
+```bash
+git clone https://github.com/MohammadSalkhorde/telegram-ad-manager.git
+cd telegram-ad-manager
 python -m venv .venv
+source .venv/bin/activate    # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m scripts.generate_key   # value for MASTER_KEY
+python main.py
+python -m pytest                  # tests
 ```
 
-</div>
+## Configuration
 
-نصب کتابخانه‌ها:
+Create a `.env` file (see `.env.example`):
 
-<div dir="ltr">
+| Variable | Purpose |
+| --- | --- |
+| `BOT_TOKEN` | Token from @BotFather |
+| `OWNER_IDS` | Your numeric Telegram ID |
+| `MASTER_KEY` | Output of the key generator |
 
-```powershell
-.venv\Scripts\python -m pip install -r requirements.txt
-```
+## Documentation
 
-</div>
+- [Full documentation](./DOCUMENTATION.md) (Persian)
+- [Architecture](./docs/ARCHITECTURE.md)
+- [Database design](./docs/DATABASE_DESIGN.md)
+- [Implementation status](./docs/IMPLEMENTATION_STATUS.md)
 
-ساخت فایل تنظیمات (**فقط اگر `.env` ندارید**، چون رویش می‌نویسد):
+**Status:** version 0.1.0. Tests run against fake Telegram and Gemini clients; Linux deployment has not been tested yet.
 
-<div dir="ltr">
+---
 
-```powershell
-Copy-Item .env.example .env
-```
+<div align="center">
 
-</div>
+Built by [**Mohammad Salkhorde**](https://github.com/MohammadSalkhorde), Python Backend Developer
 
-ساخت کلید رمزنگاری:
-
-<div dir="ltr">
-
-```powershell
-.venv\Scripts\python -m scripts.generate_key
-```
-
-</div>
-
-حالا `.env` را باز کنید و دست‌کم این سه مقدار را پر کنید:
-
-<div dir="ltr">
-
-```ini
-BOT_TOKEN=توکنی که از BotFather گرفته‌اید
-OWNER_IDS=شناسه‌ی عددی تلگرام شما
-MASTER_KEY=خروجی دستور قبل
-```
-
-</div>
-
-و اجرا:
-
-<div dir="ltr">
-
-```powershell
-.venv\Scripts\python main.py
-```
-
-</div>
-
-با دیدن `bot started` به ربات `/start` بدهید. راه‌اندازی روی لینوکس، گرفتن شناسه‌ی عددی و توضیح همه‌ی تنظیمات در [مستندات کامل](DOCUMENTATION.md) آمده است.
-
-## وضعیت پروژه
-
-نسخه‌ی ۰٫۱٫۰ است. آزمون‌های خودکار با تلگرام و Gemini ساختگی اجرا می‌شوند. پیش از استفاده‌ی واقعی، یک دور کامل را روی یک **کانال آزمایشی** امتحان کنید. لینوکس هم هنوز آزموده نشده است.
-
-حافظه‌ی زبان در ابتدا **خالی** است. هیچ واژه‌ی اچمی از پیش در آن نیست، چون دانش زبان باید از گویشوران بیاید، نه از حدس.
-
-## اجرای آزمون‌ها
-
-<div dir="ltr">
-
-```powershell
-.venv\Scripts\python -m pytest
-```
-
-</div>
-
-## فهرست مستندات
-
-| فایل | موضوع |
-|---|---|
-| [DOCUMENTATION.md](DOCUMENTATION.md) | راهنمای نصب، استفاده، نگهداری و ساختار فنی |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | تصمیم‌های معماری (انگلیسی) |
-| [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md) | طراحی پایگاه داده (انگلیسی) |
-| [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) | آنچه آزموده شده و آنچه نشده |
-| [CHANGELOG.md](CHANGELOG.md) | تغییرات نسخه‌ها |
+[LinkedIn](https://www.linkedin.com/in/mohammad-salkhorde/) | [Email](mailto:m.salkhorde444@gmail.com)
 
 </div>
